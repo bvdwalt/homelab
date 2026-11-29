@@ -305,7 +305,7 @@ spec:
               memory: 128Mi
 
         - name: dredge
-          image: ghcr.io/jigsmiths/dredge:0.10.0@sha256:c08e86064772eec296112017e3dba5a3e1584a464dcde4072e71c8acb190c32f
+          image: ghcr.io/jigsmiths/dredge:0.11.0@sha256:ecdccb9d0aea389fc8f30d6f5072040f0c36926d5c077a425fcb5a0652c20b50
           securityContext:
             runAsUser: 1000
             runAsGroup: 1000
@@ -334,6 +334,19 @@ spec:
                 secretKeyRef:
                   name: dredge-slskd
                   key: DREDGE_SLSKD_API_KEY
+            # ListenBrainz recommendations become per-user Navidrome playlists
+            - name: DREDGE_NAVIDROME_URL
+              value: http://navidrome.navidrome.svc.cluster.local
+            - name: DREDGE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dredge
+                  key: DREDGE_API_KEY
+            - name: DREDGE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dredge
+                  key: DREDGE_SECRET_KEY
           volumeMounts:
             - name: dredge-data
               mountPath: /data
