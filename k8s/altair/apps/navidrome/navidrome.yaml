@@ -110,11 +110,18 @@ spec:
     emptyDirs:
       - name: tmp
         mountPath: /tmp
-    # glance and explo call in directly. insights.navidrome.org telemetry is
+    # glance, explo and dredge call in directly. insights.navidrome.org telemetry is
     # intentionally not allowed (no egress block = blocked once enforced).
     networkPolicy:
       enabled: true
       ingress:
+        - fromEndpoints:
+            - matchLabels:
+                k8s:io.kubernetes.pod.namespace: downloads
+          toPorts:
+            - ports:
+                - port: "4533"
+                  protocol: TCP
         - fromEndpoints:
             - matchLabels:
                 k8s:io.kubernetes.pod.namespace: glance
