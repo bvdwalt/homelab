@@ -206,7 +206,7 @@ spec:
               memory: 320Mi
 
         - name: qbittorrent
-          image: lscr.io/linuxserver/qbittorrent:5.2.4@sha256:1ea873647c43d566f251a7122aee330b184509c57ee3257ed19f62dac0f8f24b
+          image: lscr.io/linuxserver/qbittorrent:5.3.1@sha256:bed7ec2b4268d7a904c864440a78c18ecc53e6b7e054413e9d1c99afb8c7f163
           env:
             - name: TZ
               value: Africa/Johannesburg
