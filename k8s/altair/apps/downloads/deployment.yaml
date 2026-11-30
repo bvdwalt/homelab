@@ -136,7 +136,7 @@ spec:
               memory: 256Mi
 
         - name: bazarr
-          image: lscr.io/linuxserver/bazarr:1.6.2@sha256:c1673816321156b904af9b7e6415ea547ae9622e4acc375358f1e1eb9ed1e904
+          image: lscr.io/linuxserver/bazarr:1.6.2@sha256:b3db4247d3afa0c68bc5aa311bedd67b1caf4b3eabc3a85577682970435d5013
           env:
             - name: TZ
               value: Africa/Johannesburg
