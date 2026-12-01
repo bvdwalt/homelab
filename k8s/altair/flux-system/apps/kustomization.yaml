@@ -28,7 +28,6 @@ resources:
   - pyroscope.yaml
   - maintenance-page.yaml
   - tdarr.yaml
-  - lubelogger.yaml
   - homeassistant.yaml
   - mosquitto.yaml
   - zigbee2mqtt.yaml

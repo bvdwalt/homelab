@@ -72,8 +72,6 @@ spec:
                 k8s:io.kubernetes.pod.namespace: adguard
             - matchLabels:
                 k8s:io.kubernetes.pod.namespace: actual-importer
-            - matchLabels:
-                k8s:io.kubernetes.pod.namespace: lubelogger
           toPorts:
             - ports:
                 - port: "8080"

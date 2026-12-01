@@ -280,11 +280,6 @@ misconfigurations:
 
   - id: AVD-KSV-0012
     paths:
-      - "altair/.rendered/lubelogger.yaml"
-    statement: "ASP.NET DataProtection keys are written to /root/.aspnet; app requires root. readOnlyRootFilesystem is set instead."
-
-  - id: AVD-KSV-0012
-    paths:
       - "altair/.rendered/backrest.yaml"
     statement: "fix-data-perms initContainer requires root to chown /data to UID 1000 before restore-config, sync-excludes, and the scripts sidecar (all UID 1000) can read/write it; runs and drops root before the main container starts"
 
