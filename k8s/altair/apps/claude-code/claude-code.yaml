@@ -14,7 +14,7 @@ spec:
         name: flux-system
         namespace: flux-system
   values:
-    image: ghcr.io/bvdwalt/homelab-claude-code:latest@sha256:1f4eedd42a34aad6a1f9b8aed6b7464da6d399186a2c7394d3ea3fa812a8ca03
+    image: ghcr.io/bvdwalt/homelab-claude-code:latest@sha256:6453612e7c3d24404d1dc39900c288ebe3b618086f4e0b0c08c222d2ac86ac1a
     port: 7681
     hostname: claude.greedo.net
     strategy: Recreate
