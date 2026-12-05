@@ -13,7 +13,7 @@ Existing tiers:
 
 | Tier | Membership | Apps |
 |------|------------|------|
-| `downloads` | all household users | radarr, sonarr, lidarr, bazarr, prowlarr, qbittorrent, flaresolverr, profilarr, dredge, slskd |
+| `downloads` | all household users | radarr, sonarr, bazarr, prowlarr, qbittorrent, flaresolverr, profilarr, dredge, slskd |
 | `household` | all household users | actual-budget, glance, jellystat, metering-dashboard, overdrive, seerr |
 | `infra-admin` | admin only | adguard, backrest, it-tools, whoami, traefik dashboard, hubble-ui |
 

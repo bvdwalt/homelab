@@ -98,43 +98,6 @@ spec:
             limits:
               memory: 384Mi
 
-        - name: lidarr
-          image: lscr.io/linuxserver/lidarr:3.1.0.4875-ls20@sha256:7aa2f4d4ac373a989a6e773d4c43c6a81bccf45cdf2598f74f1dbf6cede8e467
-          env:
-            - name: TZ
-              value: Africa/Johannesburg
-            - name: PUID
-              value: "1000"
-            - name: PGID
-              value: "1000"
-          volumeMounts:
-            - name: lidarr-config
-              mountPath: /config
-            - name: downloads
-              mountPath: /downloads
-            - name: music
-              mountPath: /music
-          readinessProbe:
-            httpGet:
-              path: /ping
-              port: 8686
-            initialDelaySeconds: 20
-            periodSeconds: 10
-            failureThreshold: 6
-          livenessProbe:
-            httpGet:
-              path: /ping
-              port: 8686
-            initialDelaySeconds: 60
-            periodSeconds: 30
-            failureThreshold: 5
-          resources:
-            requests:
-              cpu: 10m
-              memory: 192Mi
-            limits:
-              memory: 256Mi
-
         - name: bazarr
           image: lscr.io/linuxserver/bazarr:1.6.2@sha256:b3db4247d3afa0c68bc5aa311bedd67b1caf4b3eabc3a85577682970435d5013
           env:
@@ -441,9 +404,6 @@ spec:
         - name: sonarr-config
           persistentVolumeClaim:
             claimName: sonarr-config
-        - name: lidarr-config
-          persistentVolumeClaim:
-            claimName: lidarr-config
         - name: bazarr-config
           persistentVolumeClaim:
             claimName: bazarr-config

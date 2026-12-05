@@ -107,9 +107,6 @@ pages:
               - title: Bazarr - Subtitles
                 url: https://bazarr.greedo.net
                 icon: di:bazarr
-              - title: Lidarr - Music downloads
-                url: https://lidarr.greedo.net
-                icon: di:lidarr
               - title: Prowlarr - Indexers
                 url: https://prowlarr.greedo.net
                 icon: di:prowlarr
@@ -209,7 +206,6 @@ pages:
               - jellyfin/jellyfin
               - Sonarr/Sonarr
               - Radarr/Radarr
-              - lidarr/Lidarr
               - morpheus65535/bazarr
               - Prowlarr/Prowlarr
               - navidrome/navidrome

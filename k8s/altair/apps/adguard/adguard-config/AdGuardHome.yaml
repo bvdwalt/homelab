@@ -157,7 +157,6 @@ user_rules:
   - '@@||analytics.pocket-id.org^$important'
   - '@@||mozilla.cloudflare-dns.com^$important'
   - '@@||www.userled.io^$important'
-  - '@@||lidarr.audio^$important'
   - '@@||jmail.world^$important'
   - '@@||rutracker.org^$important'
   - '@@||interviewfor.red^$important'
