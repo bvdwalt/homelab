@@ -268,7 +268,7 @@ spec:
               memory: 128Mi
 
         - name: dredge
-          image: ghcr.io/jigsmiths/dredge:0.16.0@sha256:066746b6a8279becb1a8d5e5b256722d76118d03f24231697dd47c4ffdae8724
+          image: ghcr.io/jigsmiths/dredge:0.16.6@sha256:bd96b560b560421962ea6a630c0e85cb67bfde1f954403dc026851a2546f7b9d
           securityContext:
             runAsUser: 1000
             runAsGroup: 1000
