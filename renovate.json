@@ -72,6 +72,16 @@
       "sourceUrl": "https://github.com/bvdwalt/order-pipeline"
     },
     {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/jigsmiths/dredge"],
+      "sourceUrl": "https://github.com/jigsmiths/dredge"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["docker.io/actualbudget/actual-server"],
+      "sourceUrl": "https://github.com/actualbudget/actual"
+    },
+    {
       "matchPackageNames": ["lscr.io/linuxserver/qbittorrent"],
       "allowedVersions": "/^5\\./"
     },
