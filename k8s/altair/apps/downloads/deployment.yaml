@@ -297,6 +297,8 @@ spec:
                 secretKeyRef:
                   name: dredge-slskd
                   key: DREDGE_SLSKD_API_KEY
+            - name: DREDGE_WANT_INTERVAL
+              value: 6h
             # ListenBrainz recommendations become per-user Navidrome playlists
             - name: DREDGE_NAVIDROME_URL
               value: http://navidrome.navidrome.svc.cluster.local
