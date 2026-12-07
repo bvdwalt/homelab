@@ -190,6 +190,12 @@ spec:
       services:
         - name: dredge
           port: 80
+    # API-key clients: no OIDC, auth via X-Api-Key
+    - kind: Rule
+      match: Host(`dredge.greedo.net`) && PathPrefix(`/api`)
+      services:
+        - name: dredge
+          port: 80
   tls: {}
 ---
 apiVersion: traefik.io/v1alpha1
