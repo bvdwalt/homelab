@@ -267,77 +267,6 @@ spec:
             limits:
               memory: 128Mi
 
-        - name: dredge
-          image: ghcr.io/jigsmiths/dredge:0.24.2@sha256:3f4bf94551c4fbc8d48be65248959ccaeb6b26f979b7b01a8593e135b5ee6a97
-          securityContext:
-            runAsUser: 1000
-            runAsGroup: 1000
-            runAsNonRoot: true
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop: ["ALL"]
-          env:
-            - name: TZ
-              value: Africa/Johannesburg
-            - name: PORT
-              value: "8080"
-            - name: MUSIC_DIR
-              value: /music
-            - name: DB_PATH
-              value: /data/dredge.db
-            - name: PYROSCOPE_SERVER_ADDRESS
-              value: http://pyroscope.monitoring.svc.cluster.local:4040
-            # wanted tracks the catalogue lacks are looked for on Soulseek through slskd in this pod
-            - name: DREDGE_SLSKD_URL
-              value: http://127.0.0.1:5030
-            - name: DREDGE_SLSKD_DIR
-              value: /downloads/slskd
-            - name: DREDGE_SLSKD_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: dredge-slskd
-                  key: DREDGE_SLSKD_API_KEY
-            # ListenBrainz recommendations become per-user Navidrome playlists
-            - name: DREDGE_NAVIDROME_URL
-              value: http://navidrome.navidrome.svc.cluster.local
-            - name: DREDGE_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: dredge
-                  key: DREDGE_API_KEY
-            - name: DREDGE_SECRET_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: dredge
-                  key: DREDGE_SECRET_KEY
-          volumeMounts:
-            - name: dredge-data
-              mountPath: /data
-            - name: music
-              mountPath: /music
-            - name: downloads
-              mountPath: /downloads
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
-            failureThreshold: 6
-          livenessProbe:
-            httpGet:
-              path: /health
-              port: 8080
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            failureThreshold: 5
-          resources:
-            requests:
-              cpu: 10m
-              memory: 64Mi
-            limits:
-              memory: 256Mi
-
         - name: slskd
           image: slskd/slskd:0.26.2@sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843
           securityContext:
@@ -361,7 +290,7 @@ spec:
               value: "true"
             - name: SLSKD_UMASK
               value: "000"
-            # dredge's key, accepted only from inside the pod
+            # dredge's API key
             - name: SLSKD_API_KEY
               valueFrom:
                 secretKeyRef:
@@ -416,9 +345,9 @@ spec:
         - name: profilarr-config
           persistentVolumeClaim:
             claimName: profilarr-config
-        - name: dredge-data
+        - name: slskd-data
           persistentVolumeClaim:
-            claimName: dredge-data
+            claimName: slskd-data
         - name: downloads
           hostPath:
             path: /mnt/downloads
@@ -431,6 +360,3 @@ spec:
         - name: music
           hostPath:
             path: /mnt/media/music
-        - name: slskd-data
-          persistentVolumeClaim:
-            claimName: slskd-data
