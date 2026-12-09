@@ -90,7 +90,7 @@ metadata:
   namespace: downloads
 spec:
   selector:
-    app: downloads
+    app: dredge
   ports:
     - port: 80
       targetPort: 8080

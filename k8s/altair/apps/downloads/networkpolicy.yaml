@@ -4,7 +4,9 @@ metadata:
   name: downloads
   namespace: downloads
 spec:
-  podSelector: {}
+  podSelector:
+    matchLabels:
+      app: downloads
   policyTypes:
     - Ingress
     - Egress
@@ -22,7 +24,13 @@ spec:
         - port: 8082  # qbittorrent
         - port: 8191  # flaresolverr
         - port: 6868  # profilarr
-        - port: 8080  # dredge
+        - port: 5030  # slskd
+    # dredge → slskd
+    - from:
+        - podSelector:
+            matchLabels:
+              app: dredge
+      ports:
         - port: 5030  # slskd
     # cullarr → radarr + sonarr
     - from:
@@ -66,6 +74,70 @@ spec:
         - ipBlock:
             cidr: 10.0.0.0/24
     # Internet (direct, no VPN) - indexers, metadata, trackers, downloads
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: dredge
+  namespace: downloads
+spec:
+  podSelector:
+    matchLabels:
+      app: dredge
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Traefik (kube-system) → dredge UI
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - port: 8080  # dredge
+  egress:
+    # DNS
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    # slskd (same namespace, downloads pod)
+    - to:
+        - podSelector:
+            matchLabels:
+              app: downloads
+      ports:
+        - port: 5030
+    # navidrome (playlists)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: navidrome
+      ports:
+        - port: 4533
+    # pyroscope profiling
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: pyroscope
+      ports:
+        - port: 4040
+    # Internet: ListenBrainz/metadata, Soulseek server and peers
     - to:
         - ipBlock:
             cidr: 0.0.0.0/0

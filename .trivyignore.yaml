@@ -101,12 +101,14 @@ misconfigurations:
   - id: AVD-KSV-0014
     paths:
       - "altair/apps/downloads/deployment.yaml"
-    statement: "LinuxServer.io s6-overlay images require writable root FS during init; PUID/PGID drop happens after startup"
+      - "altair/apps/downloads/dredge.yaml"
+    statement: "LinuxServer.io s6-overlay images require writable root FS during init; PUID/PGID drop happens after startup. dredge: read-only root FS not yet verified safe"
 
   - id: AVD-KSV-0118
     paths:
       - "altair/apps/downloads/deployment.yaml"
-    statement: "LinuxServer.io s6-overlay init runs as root before dropping to PUID/PGID; runAsNonRoot cannot be set"
+      - "altair/apps/downloads/dredge.yaml"
+    statement: "LinuxServer.io s6-overlay init runs as root before dropping to PUID/PGID; runAsNonRoot cannot be set. dredge sets container-level runAsNonRoot but no pod-level context"
 
   - id: AVD-KSV-0014
     paths:
