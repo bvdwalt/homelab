@@ -39,8 +39,10 @@ case "${1:-}" in
       sleep 3
     done
     $K delete pod order-pipeline-dual-role-0 --ignore-not-found
+    $K wait --for=create pod/order-pipeline-dual-role-0 --timeout=120s
     $K wait --for=condition=Ready pod/order-pipeline-dual-role-0 --timeout=300s
-    flux $CTX resume kustomization order-pipeline
+    # flux resume would wait on the HelmReleases, which are still suspended
+    kubectl $CTX -n flux-system patch kustomization order-pipeline --type=merge -p '{"spec":{"suspend":false}}'
     flux $CTX -n flux-system resume helmrelease $HRS
     # scaling to 0 leaves replicas owned by kubectl, so Flux does not restore it
     kubectl $CTX -n order-pipeline scale deployment --all --replicas=1
