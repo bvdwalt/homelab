@@ -10,7 +10,7 @@ spec:
     image: ghcr.io/bvdwalt/order-pipeline/inventory-service:0.11.0@sha256:1804211ff0dc7a21b60a3fe98186184f7ebf96322ef65726cda58ed41ce50bcd
     imagePullSecrets:
       - ghcr-pull-secret
-    replicas: 2
+    replicas: 0
     port: 8080
     env:
       POSTGRES_HOST: "postgresql.postgresql.svc.cluster.local"

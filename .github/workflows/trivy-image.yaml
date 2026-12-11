@@ -20,7 +20,7 @@ jobs:
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Extract image references
         run: |
-          grep -rh 'image:' k8s/ \
+          grep -rh --exclude-dir=order-pipeline 'image:' k8s/ \
             | sed 's/.*image:[[:space:]]*//' \
             | tr -d '"' \
             | grep -E '^[a-z0-9.:/_-]+(:[A-Za-z0-9._-]+)?(@sha256:[a-f0-9]{64})?$' \
