@@ -10,7 +10,6 @@ spec:
     image: ghcr.io/bvdwalt/order-pipeline/dlq-processor:0.4.0@sha256:3005a4eabd0244ec9ae955ed0285c609137b096cc200ea39e51575dbed6f8ad3
     imagePullSecrets:
       - ghcr-pull-secret
-    replicas: 0
     port: 8080
     env:
       POSTGRES_HOST: "postgresql.postgresql.svc.cluster.local"

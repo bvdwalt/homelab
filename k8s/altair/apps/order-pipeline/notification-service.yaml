@@ -10,7 +10,6 @@ spec:
     image: ghcr.io/bvdwalt/order-pipeline/notification-service:0.11.0@sha256:6d499a32667c31f1c41eff0f37b2a99feb8c056d80ea19d221acfef1d97f2bb8
     imagePullSecrets:
       - ghcr-pull-secret
-    replicas: 0
     port: 8080
     env:
       POSTGRES_HOST: "postgresql.postgresql.svc.cluster.local"
