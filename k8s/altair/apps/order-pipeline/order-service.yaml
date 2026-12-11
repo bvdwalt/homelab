@@ -10,7 +10,6 @@ spec:
     image: ghcr.io/bvdwalt/order-pipeline/order-service:0.11.0@sha256:a2316373e501ef6d8b15b00dbc9573ca98f2810d56fd1fae439bfb73f2b13318
     imagePullSecrets:
       - ghcr-pull-secret
-    replicas: 0
     port: 8080
     env:
       OTEL_EXPORTER_OTLP_ENDPOINT: "tempo.monitoring.svc.cluster.local:4317"
