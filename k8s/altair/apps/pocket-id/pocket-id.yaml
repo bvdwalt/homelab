@@ -53,6 +53,7 @@ spec:
             - matchName: release-assets.githubusercontent.com
             - matchName: mds3.fidoalliance.org # passkey metadata
             - matchName: c-mds.fidoalliance.org # passkey names and icons
+            - matchName: download.maxmind.com # GeoLite2 City updates
           toPorts:
             - ports:
                 - port: "443"

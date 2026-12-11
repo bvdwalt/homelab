@@ -5,6 +5,7 @@ metadata:
     namespace: pocket-id
 stringData:
     ENCRYPTION_KEY: ENC[AES256_GCM,data:J+87MGgu+s7EvWrdHDBYACfenikKDJfXNjfBj9WUefzWVylmvKm6pvygMho=,iv:nE4BYx7eE6xFOAhGT0ZgQMSqf3UjNXj7ZVuDNwa/ziY=,tag:JcLzn3eclt+E1D76NR2VJA==,type:str]
+    MAXMIND_LICENSE_KEY: ENC[AES256_GCM,data:CGBNocnAd3216VqxSYhubk1/3CmpZCR1sYCISjl9O0vLzUsCovCBIA==,iv:YJDPWDG8GLMSbZjpSwZ1nIrosEipTA3RMjYpYJHyi4k=,tag:T9y7n14Z9EVExvPSCxC1dA==,type:str]
 sops:
     age:
         - enc: |
@@ -17,6 +18,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1tqgftl7xwtdmpwmsazp5xerqrq4wp3aljpp0a6qe5ewg0cvs5yxs6gdlkl
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-06-09T08:42:14Z"
-    mac: ENC[AES256_GCM,data:ZeJLiaSqKdx4FCxq8HvJXDMMehunfi9CEQI/MjngT0F+cjpBJ5ZI/iYBblmcBMpqiJk1Yiu81YgOXrMaiCiFve4DiCN62TizTl0P2NDK5IC+TeBxpMGV4dkLM/RNyEEbuSmEzxCj//37j6q/JfkFXYVQErLRxm7IcSm9MmV1BoI=,iv:S/UR81jhBrO3CG+umQ09liehUYpYJpCJroECbdVA7pM=,tag:0bb+NHgC+j6IOgrvoj5qrg==,type:str]
-    version: 3.13.1
+    lastmodified: "2026-12-11T15:10:56Z"
+    mac: ENC[AES256_GCM,data:LDMXSm5WlTQhWwRO13XpZkhRpz3Crf80v7rKfkrJ/G2d0cEdHs+pQnB+dOtweHlHOgvEFsuvjtcVwOZvMJ+aCl/egrnbV7hXPXBAUgrxPc9dLBUkUPyS/QCHZKmEYkqThFSJkLS0TYAaa0D5+j2M6S2mrymY4zWeN0CBxa7WSDo=,iv:HR9yQTBJvno4+5Ke+UytA5dDj3tTf/nROqKRGx7C3/E=,tag:0tOVgIFhEhSHPd+KypgQLw==,type:str]
+    version: 3.13.3
