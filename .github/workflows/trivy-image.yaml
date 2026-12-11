@@ -12,7 +12,7 @@ permissions:
 
 env:
   # renovate: datasource=docker depName=aquasec/trivy
-  TRIVY_VERSION: 0.72.0
+  TRIVY_VERSION: 0.77.0
 
 jobs:
   image-scan:
