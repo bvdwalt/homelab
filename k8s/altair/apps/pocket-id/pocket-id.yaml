@@ -54,6 +54,7 @@ spec:
             - matchName: mds3.fidoalliance.org # passkey metadata
             - matchName: c-mds.fidoalliance.org # passkey names and icons
             - matchName: download.maxmind.com # GeoLite2 City updates
+            - matchName: mm-prod-geoip-databases.a2649acb697e2c09b632799562c076f2.r2.cloudflarestorage.com # MaxMind download redirect
           toPorts:
             - ports:
                 - port: "443"
