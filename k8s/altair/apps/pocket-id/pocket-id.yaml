@@ -38,6 +38,8 @@ spec:
     emptyDirs:
       - name: cache
         mountPath: /app/cache
+      - name: tmp
+        mountPath: /tmp # FIDO metadata download temp files
     securityContext:
       enabled: true
       runAsNonRoot: true
