@@ -7,7 +7,7 @@ spec:
   releaseName: degoog
   targetNamespace: degoog
   values:
-    image: ghcr.io/degoog-org/degoog:1.2.0@sha256:c3a975a2c512300aae942b2d8713be643e457dabf2475adf187536a4a6c6b3dd
+    image: ghcr.io/degoog-org/degoog:1.3.0@sha256:1193ce6158f8ae6f83051af7cdd016dd2d2c4e26f82d8444b25e1ce7f4eb45a0
     port: 4444
     hostname: goog.greedo.net
     strategy: Recreate
