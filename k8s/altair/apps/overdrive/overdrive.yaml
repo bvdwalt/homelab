@@ -7,7 +7,7 @@ spec:
   releaseName: overdrive
   targetNamespace: overdrive
   values:
-    image: robotwizard/overdrive:0.4.0@sha256:ace75b6bffdd3b7133a910601a08144627fefacf2cf6de2809d9a7e3e1440911
+    image: robotwizard/overdrive:0.4.1@sha256:43afb7008ed581571350c1ba2f5d19f21ae94f2802cfd26c164a8f0efae5b1d8
     port: 8080
     hostname: overdrive.greedo.net
     middlewares:
