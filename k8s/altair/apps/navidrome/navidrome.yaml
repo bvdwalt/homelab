@@ -138,6 +138,14 @@ spec:
             - ports:
                 - port: "443"
                   protocol: TCP
+        # last.fm artist info and album art, using navidrome's built-in api key
+        - toFQDNs:
+            - matchName: ws.audioscrobbler.com
+            - matchName: lastfm.freetls.fastly.net
+          toPorts:
+            - ports:
+                - port: "443"
+                  protocol: TCP
         # lyrics plugin download and its default providers
         - toFQDNs:
             - matchName: github.com
