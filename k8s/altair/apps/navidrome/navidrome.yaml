@@ -32,6 +32,8 @@ spec:
       ND_UILOGINBACKGROUNDURL: "data:,"
       # default priority plus nd-lyrics as last fallback
       ND_LYRICSPRIORITY: ".ttml,.yaml,.yml,.elrc,.lrc,.srt,.txt,embedded,nd-lyrics"
+      # apple-music is the only keyless agent that provides album covers
+      ND_AGENTS: deezer,apple-music,listenbrainz
     persistence:
       enabled: true
       mountPath: /data
@@ -103,6 +105,50 @@ spec:
             mountPath: /data
           - name: tmp
             mountPath: /tmp
+      # apple-music metadata agent; album images are off in its default config.
+      - name: fetch-apple-music-plugin
+        image: deluan/navidrome:0.65.0@sha256:318fc74c90d9483804c937c1e7c3481430f5e55f737026677413dc2f9183c975
+        env:
+          - name: ND_DATAFOLDER
+            value: /data
+          # renovate: datasource=github-release-attachments depName=navidrome/apple-music-plugin
+          - name: PLUGIN_VERSION
+            value: v0.2.0
+          - name: PLUGIN_SHA256
+            value: 3682751e72caa5cc46b3f7ab70de70ea026f0a38a47f780b2d2b4922ed0ad154
+        command:
+          - sh
+          - -ec
+          - |
+            dest=/data/plugins/apple-music.ndp
+            sha() { sha256sum "$1" | cut -d' ' -f1; }
+            if [ ! -f "$dest" ] || [ "$(sha "$dest")" != "$PLUGIN_SHA256" ]; then
+              url="https://github.com/navidrome/apple-music-plugin/releases/download/$PLUGIN_VERSION/apple-music.ndp"
+              mkdir -p -m 700 /data/plugins
+              wget -qO "$dest.tmp" "$url"
+              if [ "$(sha "$dest.tmp")" != "$PLUGIN_SHA256" ]; then
+                rm -f "$dest.tmp"
+                echo "sha256 mismatch for $url" >&2
+                exit 1
+              fi
+              mv "$dest.tmp" "$dest"
+            fi
+            /app/navidrome plugin rescan
+            /app/navidrome plugin edit apple-music --config '{"enable_album_images":true}'
+            /app/navidrome plugin enable apple-music
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: [ALL]
+        volumeMounts:
+          - name: data
+            mountPath: /data
+          - name: tmp
+            mountPath: /tmp
     hostPaths:
       - name: music
         hostPath: /mnt/media/music
@@ -130,23 +176,26 @@ spec:
                 - port: "4533"
                   protocol: TCP
       egress:
-        # deezer album art
+        # deezer artist images and artist info
         - toFQDNs:
             - matchName: api.deezer.com
+            - matchName: auth.deezer.com
+            - matchName: pipe.deezer.com
             - matchPattern: "*.dzcdn.net"
           toPorts:
             - ports:
                 - port: "443"
                   protocol: TCP
-        # last.fm artist info and album art, using navidrome's built-in api key
+        # apple-music plugin lookups and the artwork it links to
         - toFQDNs:
-            - matchName: ws.audioscrobbler.com
-            - matchName: lastfm.freetls.fastly.net
+            - matchName: itunes.apple.com
+            - matchName: music.apple.com
+            - matchPattern: "*.mzstatic.com"
           toPorts:
             - ports:
                 - port: "443"
                   protocol: TCP
-        # lyrics plugin download and its default providers
+        # plugin downloads and the lyrics plugin's default providers
         - toFQDNs:
             - matchName: github.com
             - matchName: release-assets.githubusercontent.com

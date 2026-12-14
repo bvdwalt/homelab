@@ -32,3 +32,16 @@ sha256) into `/data/plugins`.
   `lrclib.net` and `api.lyrics.ovh` are allowed).
 - **Upgrading**: Renovate bumps `PLUGIN_VERSION` and `PLUGIN_SHA256` together.
 - The web UI doesn't show plugin lyrics; use a client such as Feishin.
+
+## Apple Music plugin (album covers)
+
+Last.fm free API keys only cover scrobbling, so the
+[Apple Music plugin](https://github.com/navidrome/apple-music-plugin) is the
+keyless source of album covers for files without embedded art. The
+`fetch-apple-music-plugin` init container installs it and turns on album
+images, which are off by default.
+
+- **Priority**: `ND_AGENTS` keeps Deezer first for artist images.
+- **Backfill**: albums already marked as having no art are never retried.
+  After changing agents, run `navidrome artwork reprocess --source absent`
+  in the pod (`--dry-run` first).
