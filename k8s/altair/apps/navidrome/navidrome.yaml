@@ -15,7 +15,7 @@ spec:
       requests:
         memory: 128Mi
       limits:
-        memory: 512Mi
+        memory: 1Gi
     livenessProbe:
       httpGet:
         path: /
@@ -25,6 +25,7 @@ spec:
       failureThreshold: 3
     middlewares: []
     env:
+      GOMEMLIMIT: 900MiB
       ND_MUSICFOLDER: /music
       ND_DATAFOLDER: /data
       TZ: Africa/Johannesburg
