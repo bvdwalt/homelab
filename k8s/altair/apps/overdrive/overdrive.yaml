@@ -7,7 +7,9 @@ spec:
   releaseName: overdrive
   targetNamespace: overdrive
   values:
-    image: robotwizard/overdrive:0.4.1@sha256:43afb7008ed581571350c1ba2f5d19f21ae94f2802cfd26c164a8f0efae5b1d8
+    image: ghcr.io/bvdwalt/overdrive:0.4.2@sha256:d2107454e8ea9ad37046d64325cbff1cd0167c968ed49ea5328bc71c4f38a878
+    imagePullSecrets:
+      - ghcr-pull-secret
     port: 8080
     hostname: overdrive.greedo.net
     middlewares:
