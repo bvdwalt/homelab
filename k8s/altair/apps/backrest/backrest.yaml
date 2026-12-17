@@ -9,7 +9,7 @@ spec:
   install:
     createNamespace: false
   values:
-    image: ghcr.io/bvdwalt/homelab-backrest:sha-d9b91dae4e554154a8e18a251c7f7d7fa33d211b@sha256:edaa1493599ad4b0c6ec7d963be617a66212a0d03392bccc07541aedfed2da9c
+    image: ghcr.io/bvdwalt/homelab-backrest:latest@sha256:2eacdfc03f57cacbdcec4e44938681a2c9f7e999c3595661f44431ba225438be
     strategy: Recreate
     resources:
       requests:
@@ -54,7 +54,7 @@ spec:
     configMountPath: /scripts
     extraContainers:
       - name: scripts
-        image: ghcr.io/bvdwalt/homelab-backrest-scripts:sha-b6a296ca77de38ef2f670fa0aa8b6deac768450a@sha256:87ae3af9ccf8ae1499f670cb23e7eb11bc4fcf51eb54579ac51165ccce903232
+        image: ghcr.io/bvdwalt/homelab-backrest-scripts:latest@sha256:80237cbdd0b4665dbca198d5b64e4cf5ad5d8c4032d1b971dd41abf6e16403b8
         command: [sleep, infinity]
         securityContext:
           runAsUser: 1000

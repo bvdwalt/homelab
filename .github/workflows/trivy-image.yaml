@@ -13,6 +13,8 @@ permissions:
 env:
   # renovate: datasource=docker depName=aquasec/trivy
   TRIVY_VERSION: 0.77.0
+  # fixable CRITICALs fail the scan only in these images; the rest are reported as upstream
+  OWN_IMAGES: ghcr.io/bvdwalt/ ghcr.io/jigsmiths/
 
 jobs:
   image-scan:
@@ -69,15 +71,19 @@ jobs:
             fixable_critical=$(echo "$rows" | grep -c -E '^CRITICAL\|[^|]+\|' || true)
             echo "$bad_rows"
             echo "fixable CRITICAL: $fixable_critical"
+            own=0
+            for prefix in $OWN_IMAGES; do
+              case "$image" in "$prefix"*) own=1 ;; esac
+            done
             if [ -n "$bad_rows" ]; then
               {
-                echo "### \`$image\`"
+                if [ "$own" -eq 1 ]; then echo "### \`$image\`"; else echo "### \`$image\` (upstream)"; fi
                 echo '| Severity | Fixed | CVE | Package |'
                 echo '|---|---|---|---|'
                 echo "$bad_rows" | awk -F'|' '{printf "| %s | %s | %s | %s |\n", $1, ($2==""?"-":$2), $3, $4}'
               } >> "$GITHUB_STEP_SUMMARY"
             fi
-            if [ "$fixable_critical" -gt 0 ]; then
+            if [ "$fixable_critical" -gt 0 ] && [ "$own" -eq 1 ]; then
               failed=1
             fi
             echo "::endgroup::"
