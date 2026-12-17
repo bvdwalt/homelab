@@ -9,7 +9,7 @@ on:
       - '.github/workflows/build-images.yaml'
   workflow_dispatch:
   schedule:
-    - cron: '0 4 * * 0' # weekly, Sunday 04:00 UTC: apk upgrade picks up fixes before Monday's Trivy scan
+    - cron: '0 6 * * 1'
 
 permissions:
   contents: read

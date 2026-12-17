@@ -2,8 +2,10 @@ name: Trivy image scan
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 6 * * 1' # weekly, Monday 06:00 UTC
+  workflow_run:
+    workflows: ["Build images"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -13,7 +15,6 @@ permissions:
 env:
   # renovate: datasource=docker depName=aquasec/trivy
   TRIVY_VERSION: 0.77.0
-  # fixable CRITICALs fail the scan only in these images; the rest are reported as upstream
   OWN_IMAGES: ghcr.io/bvdwalt/ ghcr.io/jigsmiths/
 
 jobs:
