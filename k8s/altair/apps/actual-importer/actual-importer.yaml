@@ -7,7 +7,7 @@ spec:
   releaseName: actual-importer
   targetNamespace: actual-importer
   values:
-    image: ghcr.io/bvdwalt/actual-importer:0.12.1@sha256:b6dbc16849a96ba3c3b14888d1ef1fe5bfc08d94376c77314536c9911ef9d31c
+    image: ghcr.io/bvdwalt/actual-importer:0.12.2@sha256:d5ee451dad23a3cbd68c05811373dd55b1d9a8096fc5807da6d2d8948fb358da
     imagePullSecrets:
       - ghcr-pull-secret
     port: 8080
