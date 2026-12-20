@@ -1,2 +1,2 @@
-FROM postgres:19-alpine@sha256:376cef3def623f3602935ddaa9895ed1058dab82d1e62723818fa2b98c0945fe
+FROM postgres:19-alpine@sha256:89b4108c50afe016d8515d3476fe68f73c8b2a316d445b08498e14e74451448e
 RUN apk update && apk upgrade --no-cache && apk add --no-cache restic rclone python3 curl
