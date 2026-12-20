@@ -9,7 +9,7 @@ spec:
   install:
     createNamespace: false
   values:
-    image: ghcr.io/bvdwalt/homelab-backrest:latest@sha256:d5e757b4ff93b8dfbf09d4ea918a6e6dde40a8f01460bc17b041ede1dd655e98
+    image: ghcr.io/bvdwalt/homelab-backrest:latest@sha256:2d54c64a9ebead82422841ed082b4b7f0f5dc16cffd3a62a85f004d472b5d65f
     strategy: Recreate
     resources:
       requests:
