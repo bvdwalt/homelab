@@ -1,2 +1,2 @@
-FROM postgres:19-alpine@sha256:89b4108c50afe016d8515d3476fe68f73c8b2a316d445b08498e14e74451448e
-RUN apk update && apk upgrade --no-cache && apk add --no-cache restic rclone python3 curl
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+RUN apk update && apk upgrade --no-cache && apk add --no-cache postgresql19-client restic rclone python3 curl
