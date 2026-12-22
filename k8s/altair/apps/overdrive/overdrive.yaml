@@ -7,7 +7,7 @@ spec:
   releaseName: overdrive
   targetNamespace: overdrive
   values:
-    image: ghcr.io/bvdwalt/overdrive:0.4.2@sha256:d2107454e8ea9ad37046d64325cbff1cd0167c968ed49ea5328bc71c4f38a878
+    image: ghcr.io/bvdwalt/overdrive:0.4.3@sha256:752aa069adc5c05735fe816c168c91fa1afb8deb87bf3965d7b186ea8544e2f5
     imagePullSecrets:
       - ghcr-pull-secret
     port: 8080
