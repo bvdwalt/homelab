@@ -90,6 +90,8 @@ spec:
               fi
               mv "$dest.tmp" "$dest"
             fi
+            # plugin commands skip DB migrations; artwork status runs them
+            /app/navidrome artwork status
             /app/navidrome plugin rescan
             /app/navidrome plugin edit nd-lyrics --all-users
             /app/navidrome plugin enable nd-lyrics
