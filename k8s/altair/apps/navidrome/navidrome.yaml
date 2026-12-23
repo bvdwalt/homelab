@@ -7,7 +7,7 @@ spec:
   releaseName: navidrome
   targetNamespace: navidrome
   values:
-    image: deluan/navidrome:0.65.0@sha256:318fc74c90d9483804c937c1e7c3481430f5e55f737026677413dc2f9183c975
+    image: deluan/navidrome:0.66.0@sha256:a8be146ef3f85378c6fa7797b0f86f2d426d4c5d38c67fb3e239dde95346994d
     port: 4533
     hostname: navidrome.greedo.net
     strategy: Recreate
@@ -64,7 +64,7 @@ spec:
       # nd-lyrics plugin; file name (minus .ndp) is the ND_LYRICSPRIORITY key.
       # Navidrome disables a plugin when its file changes, so re-enable every start.
       - name: fetch-lyrics-plugin
-        image: deluan/navidrome:0.65.0@sha256:318fc74c90d9483804c937c1e7c3481430f5e55f737026677413dc2f9183c975
+        image: deluan/navidrome:0.66.0@sha256:a8be146ef3f85378c6fa7797b0f86f2d426d4c5d38c67fb3e239dde95346994d
         env:
           - name: ND_DATAFOLDER
             value: /data
@@ -108,7 +108,7 @@ spec:
             mountPath: /tmp
       # apple-music metadata agent; album images are off in its default config.
       - name: fetch-apple-music-plugin
-        image: deluan/navidrome:0.65.0@sha256:318fc74c90d9483804c937c1e7c3481430f5e55f737026677413dc2f9183c975
+        image: deluan/navidrome:0.66.0@sha256:a8be146ef3f85378c6fa7797b0f86f2d426d4c5d38c67fb3e239dde95346994d
         env:
           - name: ND_DATAFOLDER
             value: /data
