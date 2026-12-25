@@ -60,6 +60,11 @@ spec:
                 secretKeyRef:
                   name: dredge
                   key: DREDGE_SECRET_KEY
+            - name: DREDGE_GENIUS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: dredge
+                  key: DREDGE_GENIUS_TOKEN
           volumeMounts:
             - name: dredge-data
               mountPath: /data
