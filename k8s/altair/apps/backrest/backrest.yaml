@@ -54,7 +54,7 @@ spec:
     configMountPath: /scripts
     extraContainers:
       - name: scripts
-        image: ghcr.io/bvdwalt/homelab-backrest-scripts:latest@sha256:b02d4a60b182bdfa1c316103ac64e8cd059af8342c26ac3c44142e09a0e4b24f
+        image: ghcr.io/bvdwalt/homelab-backrest-scripts:latest@sha256:9a4e49d1d2802642a08f8af721203195d83f00fb1b522befb794c3e4b61654fe
         command: [sleep, infinity]
         securityContext:
           runAsUser: 1000
