@@ -18,7 +18,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: dredge
-          image: ghcr.io/jigsmiths/dredge:0.33.0@sha256:b644e45e961f75f80a8324bc7f37a8d29562720430bc035a74d2869d74183918
+          image: ghcr.io/jigsmiths/dredge:0.34.0@sha256:c56a152720c39af2ae6bf771f7c58585b6986aef555712d4e1a63311e3c0cac6
           securityContext:
             runAsUser: 1000
             runAsGroup: 1000
@@ -65,6 +65,11 @@ spec:
                 secretKeyRef:
                   name: dredge
                   key: DREDGE_GENIUS_TOKEN
+            - name: DREDGE_LISTENBRAINZ_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: dredge
+                  key: DREDGE_LISTENBRAINZ_TOKEN
           volumeMounts:
             - name: dredge-data
               mountPath: /data
