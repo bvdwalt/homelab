@@ -18,7 +18,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: dredge
-          image: ghcr.io/jigsmiths/dredge:0.34.0@sha256:c56a152720c39af2ae6bf771f7c58585b6986aef555712d4e1a63311e3c0cac6
+          image: ghcr.io/jigsmiths/dredge:0.35.1@sha256:400e61cfd4ee41a404adec038484cfa61187564bce0f622bbca89e2a606ed667
           securityContext:
             runAsUser: 1000
             runAsGroup: 1000
