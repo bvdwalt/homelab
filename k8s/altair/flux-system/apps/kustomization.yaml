@@ -37,6 +37,7 @@ resources:
   - netboot-xyz.yaml
   - degoog.yaml
   - spotter.yaml
+  - snug.yaml
 patches:
   - target:
       group: kustomize.toolkit.fluxcd.io

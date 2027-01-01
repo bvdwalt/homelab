@@ -1,0 +1,38 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: snug
+  namespace: flux-system
+spec:
+  releaseName: snug
+  targetNamespace: snug
+  values:
+    image: ghcr.io/jigsmiths/snug:0.1.0@sha256:707ac60f9ad8074f198f27b0b41340b8474444a27c4ce7b10c22b5120a1d5adf
+    port: 8080
+    hostname: snug.greedo.net
+    strategy: Recreate
+    middlewares:
+      - name: household-oidc-auth
+        namespace: kube-system
+    resources:
+      requests:
+        memory: 16Mi
+      limits:
+        memory: 64Mi
+    livenessProbe:
+      httpGet:
+        path: /
+        port: 8080
+      initialDelaySeconds: 15
+      periodSeconds: 30
+      failureThreshold: 3
+    persistence:
+      enabled: true
+      size: 100Mi
+      mountPath: /data
+    securityContext:
+      enabled: true
+      runAsNonRoot: true
+      runAsUser: 1000
+      runAsGroup: 1000
+      readOnlyRootFilesystem: true
