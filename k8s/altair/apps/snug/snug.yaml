@@ -7,7 +7,7 @@ spec:
   releaseName: snug
   targetNamespace: snug
   values:
-    image: ghcr.io/jigsmiths/snug:0.8.0@sha256:f412d066194d35579ce08599706542ead7077ef7b52174ca99eedae17ce06cd1
+    image: ghcr.io/jigsmiths/snug:0.9.0@sha256:0016dd88c887e208175237565995b5ca8c6f4c26e50c5cd041ec991e5e511440
     port: 8080
     hostname: snug.greedo.net
     strategy: Recreate
